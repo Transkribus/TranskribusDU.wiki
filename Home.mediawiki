@@ -1,4 +1,4 @@
 =Welcome to the TranskribusDU wiki!=
 
-*TranskribusDU CRF
+*[[TranskribusDU_CRF]]
 *TranskribusDU SPM
