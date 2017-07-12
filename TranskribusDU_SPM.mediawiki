@@ -112,7 +112,7 @@ List of patterns and their support:
     [['f=Testes']] 2.0
     [['f=Testes', 'f=282.0']] 2.0
 
-Selected pattern: [['x=244.0'], ['f='x=132.0'']]
+Selected pattern: ['x=244.0'], ['x=132.0']
 
 Final hierarchical structure:
      Node
