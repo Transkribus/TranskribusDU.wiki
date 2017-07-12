@@ -3,7 +3,7 @@ Use of sequential Pattern Mining techniques  for Document  Document Understandin
 
 == Sequential Pattern Mining ==
 * use of PrefixSpan algorithm to mine document objects
-* see [[https://www.europe.naverlabs.com/Blog/Document-Analysis-and-Layout-Using-Sequential-Pattern-Mining-Techniques|this blog entry]] for some explanation
+* see [https://www.europe.naverlabs.com/Blog/Document-Analysis-and-Layout-Using-Sequential-Pattern-Mining-Techniques this blog entry] for some explanation
 * code: [https://github.com/Transkribus/TranskribusDU/tree/master/src/spm github]
 
 ==  Example 1: Line Mining==
