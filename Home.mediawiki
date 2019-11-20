@@ -1,4 +1,4 @@
 =Welcome to the TranskribusDU wiki!=
 
-*[[TranskribusDU_CRF]]
 *[[TranskribusDU_SPM]]
+*[[Usecase: StAZH]]
