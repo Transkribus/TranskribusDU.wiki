@@ -1,4 +1,4 @@
-This page describes the first experiment XRCE did with a DU task using CRF and Transkribus on the StAZH collection
+This page describes the first experiment swith the StAZH collection
 
 Contact person: JLM
 
@@ -41,7 +41,7 @@ NOTE: the transcript has been manually produced! (text and segmentation). So thi
   READDU_JL_TST : to contain test documents (annotated)   (012)
   READJDU_JL_PRD : to contain the documents to be annotated automatically (012, 017, 068, 231, 235)
 # Using TranskribusPyClient, we download each collection on disk (preferably without image since we use images only for qualitative human evaluation)
-# A training is done. (See TranskribusDU/src/tasks/DU_StAZH_A;py) It results in a model stored on disk
+# A training is done. (See usecases/DU_StAZH.py) It results in a model stored on disk
 # A test is done using the test collection.
 BTW, below is one of the first numerical evaluation:
  - loading test graphs
@@ -72,23 +72,19 @@ BTW, below is one of the first numerical evaluation:
 
 Same dataset, a few more test documents, end-to-end experimentation from Transkribus to Transkribus, but still based on manual segmentation and transcription.
 
-Convenience variable, pointing to my source directories
-  srcDU=/c/Local/meunier/git/TranskribusDU/src
-  srcTR=/c/Local/meunier/git/TranskribusPyClient/src
-
-Alternatively, update your PYTHONPATH variable
-  export PYTHONPATH=<YOURPATH>/TranskribusDU
+Update your PYTHONPATH variable
+  export PYTHONPATH=<YOURPATH>/TranskribusDU/TranskribusDU:<YOURPATH>/TranskribusPyClient/src
 
 === Training ===
 Making a TRAINING sandbox collection on Transkribus. Technically, the train and test collections are only read, but not modified. So I could work from the original collection, actually. Also FYI: since I'm using cygwin on Windows, I've a python.sh script dealing with file path conversions... 
 
-  > ./python.sh $srcTR/TranskribusCommands/do_createCollec.py READDU_JL_TRN
+  > ./python.sh TranskribusCommands/do_createCollec.py READDU_JL_TRN
   --> 3820
 Adding some annotated document to it
   #--- do_addDocToCollec.py  <colId>  [ <docId> | <docIdFrom>-<docIdTo> ]+
-  > ./python.sh $srcTR/TranskribusCommands/do_addDocToCollec.py  3820  7749 7750
+  > ./python.sh TranskribusCommands/do_addDocToCollec.py  3820  7749 7750
 Downloading the XML on my machine
-  > ./python.sh $srcTR/TranskribusCommands/Transkribus_downloader.py 3820 --noimage
+  > ./python.sh TranskribusCommands/Transkribus_downloader.py 3820 --noimage
   - Done, see in .\trnskrbs_3820
 
 got this on disk
@@ -101,20 +97,20 @@ Training! (I train a model named ''trn3820'', which will be stored in folder ''m
 
 You can use either a CRF (--crf) model or a Neural Network model (--ecn), based on Tensorflow
 
-  #--- DU_StAZH_a.py <model-name> <model-directory> [--trn <col-dir>]+ [--tst <col-dir>]+ [--prd <col-dir>]+  --ecn|crf
-  > ./python.sh $srcDU/tasks/DU_StAZH_a.py   mdl-StAZH_a   trn3820   --trn trnskrbs_3820  --ecn
+  #--- DU_StAZH.py <model-name> <model-directory> [--trn <col-dir>]+ [--tst <col-dir>]+ [--prd <col-dir>]+  --ecn|crf
+  > ./python.sh usecases/DU_StAZH.py   mdl-StAZH_a   trn3820   --trn trnskrbs_3820  --ecn
 
 === Testing ===
 again we create a test collection and populate it also with annotated document to compute some performance score of the model
-  > ./python.sh $srcTR/TranskribusCommands/do_createCollec.py READDU_JL_TST
+  > ./python.sh TranskribusCommands/do_createCollec.py READDU_JL_TST
   -->3832
-  > ./python.sh $srcTR/TranskribusCommands/do_addDocToCollec.py 3832 8251
+  > ./python.sh TranskribusCommands/do_addDocToCollec.py 3832 8251
   
-  > ./python.sh $srcTR/TranskribusCommands/Transkribus_downloader.py 3832
+  > ./python.sh TranskribusCommands/Transkribus_downloader.py 3832
   - Done, see in .\trnskrbs_3832
 
 TESTING!
-  > ./python.sh $srcDU/tasks/DU_StAZH_a.py mdl-StAZH_a trn3820 --tst ./trnskrbs_3832
+  > ./python.sh usecase/DU_StAZH.py mdl-StAZH_a trn3820 --tst ./trnskrbs_3832
   --------------------------------------------------
   Trained model 'mdl-StAZH_a' in folder 'trn3820'
   Test  collection(s):['C:\\tmp_READ\\tuto\\trnskrbs_3832\\col']
@@ -157,18 +153,18 @@ TESTING!
 
 === APPLYING the model!! ===
 Now create the collection where I'll apply the model
-  > ./python.sh $srcTR/TranskribusCommands/do_createCollec.py READDU_JL_PRD
+  > ./python.sh TranskribusCommands/do_createCollec.py READDU_JL_PRD
   -->3829
 so here, I copy the documents to the new collection because I'll upload a new transcript produced by the model.
 (at this stage, I do not want to impact the "real" document.)
   #--- do_copyDocToCollec.py <from_colId>  <to_colId> [ <docId> | <docIdFrom>-<docIdTo> ]+
-  > ./python.sh $srcTR/TranskribusCommands/do_copyDocToCollec.py  3829  8251 8252 8564-8566
+  > ./python.sh TranskribusCommands/do_copyDocToCollec.py  3829  8251 8252 8564-8566
   --> new document Ids: 8620 8621 8622 8623 8624  
   
-  > ./python.sh $srcTR/TranskribusCommands/Transkribus_downloader.py 3829 --noimage
+  > ./python.sh TranskribusCommands/Transkribus_downloader.py 3829 --noimage
   ---> - Done, see in .\trnskrbs_3829
 
-  > ./python.sh $srcDU/tasks/DU_StAZH_a.py   mdl-StAZH_a   trn3820   --run ./trnskrbs_3829
+  > ./python.sh usecases/DU_StAZH.py   mdl-StAZH_a   trn3820   --run ./trnskrbs_3829
   --> - done
 
 we produced some ..._du.mpxml files
@@ -181,11 +177,11 @@ we produced some ..._du.mpxml files
 
 === Upload ===
 now upload to Transkribus
-  > ./python.sh $srcTR/TranskribusCommands/TranskribusDU_transcriptUploader.py ./trnskrbs_3829 3829
+  > ./python.sh TranskribusCommands/TranskribusDU_transcriptUploader.py ./trnskrbs_3829 3829
   - DONE, all transcripts were uploaded. See in collection 3829
  
  Actually, this collection was also annotated, so we can compute a score on it
-  > ./python.sh $srcDU/tasks/DU_StAZH_a.py mdl-StAZH_a trn3820 --tst trnskrbs_3829
+  > ./python.sh tasks/DU_StAZH_a.py mdl-StAZH_a trn3820 --tst trnskrbs_3829
   Line=True class, column=Prediction
                OTHER  [[176  11   6   8   1  13]
           catch-word   [  0   0   0   0   0   0]
@@ -193,8 +189,6 @@ now upload to Transkribus
              heading   [  0   0   0   2   0   0]
           marginalia   [  0   0   0   0  62   0]
          page-number   [  0   0   0   0   0  48]]
-  C:\Anaconda2\lib\site-packages\sklearn\metrics\classification.py:1076: UndefinedMetricWarning: Recall and F-score are ill-defined and being set to 0.0 in labels with no true samples.
-  'recall', 'true', average, warn_for)
  
              precision    recall  f1-score   support
         OTHER       1.00      0.82      0.90       215
@@ -215,22 +209,20 @@ Open your document. Go to Metadata/Structural. You should see the annotations
 
 == Cheat SHeet ==
 
-  srcDU=/c/Local/meunier/git/TranskribusDU/src
-  srcTR=/c/Local/meunier/git/TranskribusPyClient/src
 
-  ./python.sh $srcTR/TranskribusCommands/do_createCollec.py READDU_JL_TRN
-  ./python.sh $srcTR/TranskribusCommands/do_addDocToCollec.py  3820 7749 7750
-  ./python.sh $srcTR/TranskribusCommands/Transkribus_downloader.py 3820 --noimage
-  ./python.sh $srcDU/tasks/DU_StAZH_a.py ./mdl-StAZH_a MyModel --trn trnskrbs_3820
+  ./python.sh TranskribusCommands/do_createCollec.py READDU_JL_TRN
+  ./python.sh TranskribusCommands/do_addDocToCollec.py  3820 7749 7750
+  ./python.sh TranskribusCommands/Transkribus_downloader.py 3820 --noimage
+  ./python.sh usecases/DU_StAZH_a.py ./mdl-StAZH_a MyModel --trn trnskrbs_3820
 
 
-  ./python.sh $srcTR/TranskribusCommands/do_createCollec.py READDU_JL_TST
-  ./python.sh $srcTR/TranskribusCommands/do_addDocToCollec.py  3832 8251
-  ./python.sh $srcTR/TranskribusCommands/Transkribus_downloader.py 3832
-  ./python.sh $srcDU/tasks/DU_StAZH_a.py ./mdl-StAZH_a MyModel --tst trnskrbs_3832
+  ./python.sh TranskribusCommands/do_createCollec.py READDU_JL_TST
+  ./python.sh TranskribusCommands/do_addDocToCollec.py  3832 8251
+  ./python.sh TranskribusCommands/Transkribus_downloader.py 3832
+  ./python.sh usecases/StAZH/DU_StAZH.py ./mdl-StAZH_a MyModel --tst trnskrbs_3832
 
-  ./python.sh $srcTR/TranskribusCommands/do_createCollec.py READDU_JL_PRD
-  ./python.sh $srcTR/TranskribusCommands/do_copyDocToCollec.py  3829 8251 8252 8564-8566
-  ./python.sh $srcTR/TranskribusCommands/Transkribus_downloader.py 3829 --noimage
-  ./python.sh $srcDU/tasks/DU_StAZH_a.py ./mdl-StAZH_a MyModel --run trnskrbs_3829
-  ./python.sh $srcTR/TranskribusCommands/TranskribusDU_transcriptUploader.py ./trnskrbs_3829 3829
+  ./python.sh TranskribusCommands/do_createCollec.py READDU_JL_PRD
+  ./python.sh TranskribusCommands/do_copyDocToCollec.py  3829 8251 8252 8564-8566
+  ./python.sh TranskribusCommands/Transkribus_downloader.py 3829 --noimage
+  ./python.sh usecases/StAZH/DU_StAZH_a.py ./mdl-StAZH_a MyModel --run trnskrbs_3829
+  ./python.sh TranskribusCommands/TranskribusDU_transcriptUploader.py ./trnskrbs_3829 3829
