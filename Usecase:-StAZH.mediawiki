@@ -7,7 +7,7 @@ We selected the StAZH collection as advised. (Not too difficult, availability of
 
 See collection StAZH 3081
 
-The labels are: ['catch-word', 'header', 'heading', 'marginalia', 'page-number']
+The labels are: 'catch-word', 'header', 'heading', 'marginalia', 'page-number'
 
 One problem is the consistency with the segmentation. We observed that these elements may correspond to 1 or 2 TextRegion , or to 1 TextLine. This is a technical problem, because currently we annotate at a single depth of the structure, e.g. TextRegion (but in near future we have some ideas and plan to extend the underlying ML techno. We'll see... )
 
