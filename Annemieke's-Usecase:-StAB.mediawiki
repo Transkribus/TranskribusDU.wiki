@@ -17,15 +17,46 @@ Here, for example:
 
 = Pre-processing for DU Training =
 
-We first download the annotated collections. In this case, given an image, the GT XMl and the HTR XML are in two separate files. So we will have to merge them, by projecting the annotations into the XML produced by the HTR tool, to obtain the groundtruth (GT) collections.
+We first download the annotated collections. In this case, given an image, the GT XMl and the HTR XML are in two separate files, which is unfortunate. So we will have to merge them, by projecting the annotations into the XML produced by the HTR tool, to obtain the groundtruth (GT) collections.
+
+For the collection '''StAB_Policeybuch_LA''' it seems we have the following mapping
+{|
+! 120777 (HTR)
+! 111796 (GT)
+|- 
+| 449495 || 744848
+|-
+| 449493 || 744837
+|-
+| 443905 || 744836
+|- 
+| 444284 || 744835
+|-
+| 449477 || 744833
+|-
+| 442595 || 744832
+|}
+
 
 First let's download the annotated and corresponding HTR collections.
 
   TRPYC=~/Documents/git/TranskribusPyClient/src/TranskribusCommands
   CREDENTIALS="--login jean-luc.meunier@naverlabs.com --pwd XXX"
   
-  # download the collection into an automatically created folder, without the images (which we do not use)
+  # download the annotated collection into an automatically created folder, without the images (which we do not use)
+  # StAB_Policeybuch_LA
   python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage 111796
+
+  > ls trnskrbs_111796/col
+  744832          744832_max.ts   744833.mpxml    744835          744835_max.ts   744836.mpxml    744837          744837_max.ts   744848.mpxml    trp.json
+  744832.mpxml    744833          744833_max.ts   744835.mpxml    744836          744836_max.ts   744837.mpxml    744848          744848_max.ts
+
+  # download the corresponding non-annotated books (and only them)
+  # NOTE: WARNING : 2 documents share the same name: StAB_A_I_468_Policeybuch_14 (I'm taking the 449495)
+  for docid in 449495 449493 443905 444284 449477 442595
+  do
+  python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage --docid $docid 120777
+  done
 
 
 
