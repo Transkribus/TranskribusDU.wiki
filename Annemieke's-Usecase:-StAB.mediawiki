@@ -40,16 +40,16 @@ For the collection '''StAB_Policeybuch_LA''' it seems we have the following mapp
 
 First let's download the annotated and corresponding HTR collections.
 
-  TRPYC=~/Documents/git/TranskribusPyClient/src/TranskribusCommands
-  CREDENTIALS="--login jean-luc.meunier@naverlabs.com --pwd XXX"
-  
-  # download the annotated collection into an automatically created folder, without the images (which we do not use)
-  # StAB_Policeybuch_LA
-  python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage 111796
+ TRPYC=~/Documents/git/TranskribusPyClient/src/TranskribusCommands
+ CREDENTIALS="--login jean-luc.meunier@naverlabs.com --pwd XXX"
 
-  > ls trnskrbs_111796/col
-  744832          744832_max.ts   744833.mpxml    744835          744835_max.ts   744836.mpxml    744837          744837_max.ts   744848.mpxml    trp.json
-  744832.mpxml    744833          744833_max.ts   744835.mpxml    744836          744836_max.ts   744837.mpxml    744848          744848_max.ts
+ # download the annotated collection into an automatically created folder, without the images (which we do not use)
+ # StAB_Policeybuch_LA
+ python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage 111796
+
+ > ls trnskrbs_111796/col
+ 744832          744832_max.ts   744833.mpxml    744835          744835_max.ts   744836.mpxml    744837          744837_max.ts   744848.mpxml    trp.json
+ 744832.mpxml    744833          744833_max.ts   744835.mpxml    744836          744836_max.ts   744837.mpxml    744848          744848_max.ts
 
   # download the corresponding non-annotated books (and only them)
   # NOTE: WARNING : 2 documents share the same name: StAB_A_I_468_Policeybuch_14 (I'm taking the 449495)
