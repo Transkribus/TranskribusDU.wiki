@@ -1,0 +1,33 @@
+We discuss here the StAb usecase of Annemieke, using NAVER LABS Europe tools.
+
+= SW Installation =
+
+We need to clone the github repo, for Transkribus pythonic API and toolset, as well as the Document Understanding code.
+
+  git clone https://github.com/Transkribus/TranskribusPyClient.git
+  git clone https://github.com/Transkribus/TranskribusDU.git DocumentUnderstanding-github
+
+Then install Python3 and follow the instructions from the DU repo to install the required Python libraries.
+
+Here, for example:
+  > python --version
+  Python 3.7.10
+  > python -c 'import tensorflow as tf;print(tf.__version__)'
+  2.0.0
+
+= Pre-processing for DU Training =
+
+We first download the annotated collections. In this case, given an image, the GT XMl and the HTR XML are in two separate files. So we will have to merge them, by projecting the annotations into the XML produced by the HTR tool, to obtain the groundtruth (GT) collections.
+
+First let's download the annotated and corresponding HTR collections.
+
+  TRPYC=~/Documents/git/TranskribusPyClient/src/TranskribusCommands
+  CREDENTIALS="--login jean-luc.meunier@naverlabs.com --pwd XXX"
+  
+  # download the collection into an automatically created folder, without the images (which we do not use)
+  python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage 111796
+
+
+
+  
+
