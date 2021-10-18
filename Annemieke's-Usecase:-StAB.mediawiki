@@ -106,6 +106,7 @@ Missing SW! I had to install also:
 
 Let's project:
  SRC=~/Documents/git/DocumentUnderstanding-github/TranskribusDU/
+ python $SRC/tasks/project_GT_by_location.py
 
 Problem: IDs of HTR and GT documents do not match... :-/ 
   
