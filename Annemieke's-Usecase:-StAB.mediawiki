@@ -24,7 +24,7 @@ collection 120778 Mandatenbuch, doc StAB_A_I_495_Mandaatbuch_15 ID:443135, aroun
 
 = Pre-processing for DU Training =
 
-We first download the annotated collections. In this case, given an image, the GT XMl and the HTR XML are in two separate files, which is unfortunate. So we will have to merge them, by projecting the annotations into the XML produced by the HTR tool, to obtain the groundtruth (GT) collections.
+In this case, given an image, the GT XMl and the HTR XML are in two separate files, which is unfortunate. So we will have to merge them, by projecting the annotations into the XML produced by the HTR tool, to obtain the groundtruth (GT) collections.
 
 For the collection '''StAB_Policeybuch_LA''' it seems we have the following mapping
 {|
@@ -44,8 +44,8 @@ For the collection '''StAB_Policeybuch_LA''' it seems we have the following mapp
 | 442595 || 744832
 |}
 
-
-First let's download the annotated and corresponding HTR collections.
+== Download ==
+We first download the annotated and corresponding HTR collections.
 
  TRPYC=~/Documents/git/TranskribusPyClient/src/TranskribusCommands
  CREDENTIALS="--login jean-luc.meunier@naverlabs.com --pwd XXX"
@@ -65,7 +65,48 @@ First let's download the annotated and corresponding HTR collections.
   python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage --docid $docid 120777
   done
 
+== Project the annotations to the HTRed documents ==
 
+In the GT pages, we have things like:  (Policeiburch_14, p5)
+ <PcGts ... >
+    <Metadata>
+        <Creator>Transkribus</Creator>
+        <Created>2020-08-11T10:25:28.732+02:00</Created>
+        <LastChange>2021-10-05T19:53:45.113+02:00</LastChange>
+        <TranskribusMetadata docId="744848" pageId="28255428" pageNr="5"/>
+    </Metadata>
+    <Page>
+      <TextRegion type="page-number" id="region_1633456404101_3562" custom="readingOrder {index:0;} structure {type:page-number;}">
+            <Coords points="1008,240 907,240 907,159 1008,159"/>
+        </TextRegion>
+  .....
 
+In the HTRed pages, we have:
+ <PcGts ... >
+    <Metadata>
+        <Creator>prov=...</Creator>
+        <Created>2020-08-11T10:25:28.732+02:00</Created>
+        <LastChange>2020-10-16T13:21:28.894+02:00</LastChange>
+    </Metadata>
+    <Page imageFilename="IMG_0495.JPG" imageWidth="3888" imageHeight="2592">
+        <TextRegion orientation="0.0" id="r1" custom="readingOrder {index:0;}">
+            <Coords points="927,113 927,784 1049,784 1049,113"/>
+            <TextLine id="r1l1" custom="readingOrder {index:0;}">
+                <Coords points="922,239 943,239 958,229 970,229 977,220 983,223 994,219 991,164 978,165 972,162 966,169 955,171 941,183 919,183"/>
+                <Baseline points="927,216 957,216 987,213"/>
+                <TextEquiv>
+                    <Unicode>4.</Unicode>
+                </TextEquiv>
+            </TextLine>
+  .....
+
+Missing SW! I had to install also:
+ conda install shapely
+ conda install pygeos --channel conda-forge
+
+Let's project:
+ SRC=~/Documents/git/DocumentUnderstanding-github/TranskribusDU/
+
+Problem: IDs of HTR and GT documents do not match... :-/ 
   
 
