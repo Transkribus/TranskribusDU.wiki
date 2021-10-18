@@ -75,7 +75,7 @@ In the GT pages, we have things like:  (Policeiburch_14, p5)
         <LastChange>2021-10-05T19:53:45.113+02:00</LastChange>
         <TranskribusMetadata docId="744848" pageId="28255428" pageNr="5"/>
     </Metadata>
-    <Page>
+    <Page imageFilename="IMG_0495.JPG" imageWidth="3888" imageHeight="2592">
       <TextRegion type="page-number" id="region_1633456404101_3562" custom="readingOrder {index:0;} structure {type:page-number;}">
             <Coords points="1008,240 907,240 907,159 1008,159"/>
         </TextRegion>
