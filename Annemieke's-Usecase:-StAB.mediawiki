@@ -15,6 +15,13 @@ Here, for example:
   > python -c 'import tensorflow as tf;print(tf.__version__)'
   2.0.0
 
+= Collections =
+
+== Notes ==
+Some up-side down pages
+
+collection 120778 Mandatenbuch, doc StAB_A_I_495_Mandaatbuch_15 ID:443135, around pages 250
+
 = Pre-processing for DU Training =
 
 We first download the annotated collections. In this case, given an image, the GT XMl and the HTR XML are in two separate files, which is unfortunate. So we will have to merge them, by projecting the annotations into the XML produced by the HTR tool, to obtain the groundtruth (GT) collections.
