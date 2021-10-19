@@ -123,6 +123,24 @@ Let's project. We have a problem: IDs of HTR and GT documents do not match... Lu
  done
 </pre>
 
+For the collection '''StAB_Policeybuch_LA''' we got those HTR files with projected annotations (most documents have no annotation)
+{|
+! 120777 (HTR)
+! 111796 (GT)
+|- 
+| 449495 || 744848 || 42
+|-
+| 449493 || 744837 || 24
+|-
+| 443905 || 744836 || 20
+|- 
+| 444284 || 744835 || 26
+|-
+| 449477 || 744833 || 26
+|-
+| 442595 || 744832 || 17
+|}
+
  
   
 
