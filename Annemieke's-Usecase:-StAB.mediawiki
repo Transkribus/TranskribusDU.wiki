@@ -163,3 +163,27 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
       </TextLine>
 </pre>
 
+Some statistics:
+
+<pre>
+> python $SRC/tasks/DU_analyze_collection.py 'gt.120777.*/col' '*.pxml'
+------------------------------------------------------------
+ ----- 155 documents, 155 pages
+[...]
+ ----- Label frequency for ALL 5 objects of interest: ['TextRegion', 'GraphicRegion', 'CharRegion', 'RelationType', 'TextLine']
+        -- TextRegion    1083 occurences  889 labelled
+                -              caption       1 occurences       ( 0.1%)  ( 0.1%)
+                -              heading     189 occurences       (  17%)  (  21%)
+                -          page-number     289 occurences       (  27%)  (  33%)
+                -            paragraph     410 occurences       (  38%)  (  46%)
+                -          <unlabeled>     194 occurences       (  18%)
+        -- GraphicRegion       0 occurences  0 labelled
+                -          <unlabeled>       0 occurences       (  n/a)
+        -- CharRegion       0 occurences  0 labelled
+                -          <unlabeled>       0 occurences       (  n/a)
+        -- RelationType       0 occurences  0 labelled
+                -          <unlabeled>       0 occurences       (  n/a)
+        -- TextLine    8172 occurences  0 labelled
+                -          <unlabeled>    8172 occurences       ( 100%)
+------------------------------------------------------------
+</pre>
