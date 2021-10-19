@@ -127,6 +127,7 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
 {|
 ! 120777 (HTR)
 ! 111796 (GT)
+! Number of annotated pages
 |- 
 | 449495 || 744848 || 42
 |-
