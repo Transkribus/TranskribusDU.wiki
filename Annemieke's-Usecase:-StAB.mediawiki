@@ -15,6 +15,10 @@ Here, for example:
   > python -c 'import tensorflow as tf;print(tf.__version__)'
   2.0.0
 
+Missing SW! I had to install also:
+ conda install shapely
+ conda install pygeos --channel conda-forge
+
 = Collections =
 
 == Notes ==
