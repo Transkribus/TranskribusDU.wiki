@@ -127,6 +127,8 @@ Let's project. We have a problem: IDs of HTR and GT documents do not match... Lu
  done
 </pre>
 
+=> we get one folder per document, with a sub-folder 'col' that contain the annotated pages (with text from HTR and annotation from groundtruth).
+
 == Some statistics ==
 
 === StAB_Policeybuch_LA ===
