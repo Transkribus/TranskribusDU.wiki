@@ -127,6 +127,10 @@ Let's project. We have a problem: IDs of HTR and GT documents do not match... Lu
  done
 </pre>
 
+== Some statistics ==
+
+=== StAB_Policeybuch_LA ===
+
 For the collection '''StAB_Policeybuch_LA''' we got those HTR files with projected annotations (most documents have no annotation)
 {|
 ! 120777 (HTR)
@@ -145,29 +149,6 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
 |-
 | 442595 || 744832 || 17
 |}
-
- 
- We get XML like:
-<pre>
-    <TextRegion type="heading" id="region_1633456402500_3559" custom="readingOrder {index:1;} structure {type:heading;}">
-      <Coords points="2122,553 1034,553 1034,175 2122,175"/>
-      <TextLine id="r2l1" custom="readingOrder {index:0;}">
-        <Coords points="1433,324 1492,326 1537,299 1628,293 1686,298 1743,331 1766,331 1761,228 1673,222 1612,256 1561,219 1541,221 1457,287 1431,292"/>
-        <Baseline points="1439,305 1465,301 1492,297 1518,295 1545,293 1571,292 1598,291 1624,291 1651,290 1677,290 1704,289 1730,287 1757,285"/>
-        <TextEquiv>
-          <Unicode>Irdonnanz</Unicode>
-        </TextEquiv>
-      </TextLine>
-      <TextLine id="r2l2" custom="readingOrder {index:1;}">
-        <Coords points="1103,438 1822,388 2123,406 2121,337 1101,376"/>
-        <Baseline points="1109,417 1159,417 1209,417 1260,416 1310,414 1361,413 1411,411 1461,408 1512,405 1562,403 1613,401 1663,399 1713,396 1764,395 1814,393 1865,392 1915,392 1965,392 2016,393 2066,395 2117,398"/>
-        <TextEquiv>
-          <Unicode>Wagen den Bewehren und deren Qualibres and</Unicode>
-        </TextEquiv>
-      </TextLine>
-</pre>
-
-== Some statistics about Policeibuch ==
 
 <pre>
 > python $SRC/tasks/DU_analyze_collection.py 'gt.120777.*/col' '*.pxml'
@@ -190,4 +171,24 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
         -- TextLine    8172 occurences  0 labelled
                 -          <unlabeled>    8172 occurences       ( 100%)
 ------------------------------------------------------------
+</pre>
+
+ We get XML like:
+<pre>
+    <TextRegion type="heading" id="region_1633456402500_3559" custom="readingOrder {index:1;} structure {type:heading;}">
+      <Coords points="2122,553 1034,553 1034,175 2122,175"/>
+      <TextLine id="r2l1" custom="readingOrder {index:0;}">
+        <Coords points="1433,324 1492,326 1537,299 1628,293 1686,298 1743,331 1766,331 1761,228 1673,222 1612,256 1561,219 1541,221 1457,287 1431,292"/>
+        <Baseline points="1439,305 1465,301 1492,297 1518,295 1545,293 1571,292 1598,291 1624,291 1651,290 1677,290 1704,289 1730,287 1757,285"/>
+        <TextEquiv>
+          <Unicode>Irdonnanz</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="r2l2" custom="readingOrder {index:1;}">
+        <Coords points="1103,438 1822,388 2123,406 2121,337 1101,376"/>
+        <Baseline points="1109,417 1159,417 1209,417 1260,416 1310,414 1361,413 1411,411 1461,408 1512,405 1562,403 1613,401 1663,399 1713,396 1764,395 1814,393 1865,392 1915,392 1965,392 2016,393 2066,395 2117,398"/>
+        <TextEquiv>
+          <Unicode>Wagen den Bewehren und deren Qualibres and</Unicode>
+        </TextEquiv>
+      </TextLine>
 </pre>
