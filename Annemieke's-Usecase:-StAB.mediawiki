@@ -93,10 +93,12 @@ We first download the annotated and corresponding HTR collections.
 
   # download the corresponding non-annotated books (and only them)
   # NOTE: WARNING : 2 documents share the same name: StAB_A_I_468_Policeybuch_14 (I'm taking the 449495)
-  for docid in 449495 449493 443905 444284 449477 442595
-  do
-  python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage --docid $docid 120777
-  done
+  #for docid in 449495 449493 443905 444284 449477 442595
+  #do
+  #python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage --docid $docid 120777
+  #done
+  # ACTUALLY, it is better to download the whole collection
+  python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage 120777
 
 == Project the annotations to the HTRed documents ==
 
@@ -139,6 +141,7 @@ Missing SW! I had to install also:
 
 Let's project. We have a problem: IDs of HTR and GT documents do not match... Luckily the file name per page is preserved.
 
+=== Policeibuch ===
 So we issue that sort of commands, one per document:
  SRC=~/Documents/git/DocumentUnderstanding-github/TranskribusDU/
  
@@ -165,7 +168,7 @@ Alternatively, a SHELL script can do them all:
 
 => we get one folder per document, with a sub-folder 'col' that contain the annotated pages (with text from HTR and annotation from groundtruth).
 
-== Mandatenbuch ==
+=== Mandatenbuch ===
 Let's do similarly for the Mandatenbuch collection:
 <pre>
 python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage  111801
