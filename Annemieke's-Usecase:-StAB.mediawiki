@@ -48,6 +48,35 @@ For the collection '''StAB_Policeybuch_LA''' it seems we have the following mapp
 | 442595 || 744832
 |}
 
+For the collection '''StAB_Mandatenbuch_LA''' it seems we have the following mapping
+{|
+! 120778 (HTR)
+! 111801 (GT)
+! name
+|- 
+| 439969 || 744860 || LA_StaB_A_I_481_Mandaatbuch_3
+|-
+| 443189 || 744859 || LA_StAB_A_I_497 Mandaatbuch_17 
+|-
+| 441731 || 744858 || LA_StaB_A_I_484_Mandaatbuch_6 
+|-
+| 444208 || 744857 || LA_StAB_A_I_512_Mandaatbuch_32 
+|-
+| 444203 || 744856 || LA_StAB_A_I_514_Mandaatbuch_34
+|-
+| 443765 || 744855 || LA_StAB_A_I_503_Mandaatbuch_23 
+|-
+| 744850 || 744850 || StAB_A_I_507 Mandaatbuch_27 
+|-
+| 742265 || 742265 || StAB_A_I_508_Mandaatbuch_28 
+|-
+| 742263 || 742263 || StAB_A_I_506_Mandaatbuch_26 
+|-
+| 441746 || 630254 || StaB_A_I_490_Mandaatbuch_10_LA 
+|-
+| 439940 || 629338 || StaB_A_I_480_Mandaatbuch_2_LA 
+|}
+
 == Download ==
 We first download the annotated and corresponding HTR collections.
 
