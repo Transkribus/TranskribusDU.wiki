@@ -165,6 +165,26 @@ Alternatively, a SHELL script can do them all:
 
 => we get one folder per document, with a sub-folder 'col' that contain the annotated pages (with text from HTR and annotation from groundtruth).
 
+== Mandatenbuch ==
+Let's do similarly for the Mandatenbuch collection:
+<pre>
+python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage  111801
+python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage  120778
+HTR=120778
+GT=111801
+for ab in "439969 744860"  "443189 744859"  "441731 744858"  "444208 744857"  "444203 744856"  "443765 744855"  "744850 744850"  "742265 742265"  "742263 742263"  "441746 630254"  "439940 629338"
+do
+  set $ab
+  a=$1
+  b=$2
+  echo "htr=$a  gt=$b"
+ 
+  outdir=gt.$HTR.$a
+  mkdir $outdir
+  python $SRC/tasks/project_GT_by_location.py trnskrbs_$HTR/col/$a trnskrbs_$GT/col/$b $outdir --xpArea2=.//pg:TextRegion --pxml
+done
+</pre>
+
 == Some statistics ==
 
 === StAB_Policeybuch_LA ===
