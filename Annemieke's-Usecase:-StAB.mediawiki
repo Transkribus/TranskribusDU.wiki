@@ -167,7 +167,7 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
       </TextLine>
 </pre>
 
-Some statistics:
+== Some statistics ==
 
 <pre>
 > python $SRC/tasks/DU_analyze_collection.py 'gt.120777.*/col' '*.pxml'
