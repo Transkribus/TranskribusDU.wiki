@@ -110,6 +110,13 @@ Missing SW! I had to install also:
 
 Let's project. We have a problem: IDs of HTR and GT documents do not match... Luckily the file name per page is preserved.
 
+So we issue that sort of commands, one per document:
+ SRC=~/Documents/git/DocumentUnderstanding-github/TranskribusDU/
+ 
+ mkdir gt.120777.449495
+ python $SRC/tasks/project_GT_by_location.py trnskrbs_120777/col/449495 trnskrbs_111796/col/744848 gt.120777.449495 --xpArea2=.//pg:TextRegion --pxml
+
+Alternatively, a SHELL script can do them all:
 <pre>
  SRC=~/Documents/git/DocumentUnderstanding-github/TranskribusDU/
  HTR=120777
