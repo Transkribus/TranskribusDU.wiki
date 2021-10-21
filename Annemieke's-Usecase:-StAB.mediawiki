@@ -279,3 +279,20 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
         -- TextLine    8089 occurences  0 labelled
                 -          <unlabeled>    8089 occurences       ( 100%)
 </pre>
+
+== Split in train / validation / test ==
+We merge all annotated HTR files in on main folder, renaming page files to make them globally uniq.
+
+<pre>
+
+</pre>
+
+Then we partition the set of pages in 3 parts, with 75 for the train, 15% for the validation, and 10% for test.
+<pre>
+</pre>
+
+Now we are ready for training!
+
+= Training =
+
+to come soon
