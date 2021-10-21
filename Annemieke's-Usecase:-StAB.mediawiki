@@ -382,7 +382,8 @@ tag_page-number      0.871     0.938     0.904        65
 </pre>
 
 == Tagging of TextRegion ==
-Alternatively, we can tag the TextRegion. In this case, we can train, but in production we will have to tag the TextRegion automatically produced. This is a risk of lower performance.
+Alternatively, we can tag the TextRegion. In this case, we can train, but in production we will have to tag the TextRegion that 
+ are automatically produced by the segmentation model. This is a risk of lower performance.
 <pre>
 --- Thu Oct 21 13:13:27 2021--------------------------------- 
 TEST REPORT FOR: 406182
@@ -406,3 +407,7 @@ TR_tag_page-number      0.986     1.000     0.993        70
 </pre>
 
 This is great! But let's see how good the segmentation is...
+
+== Segmentation of TextLine nodes into TextRegions ==
+
+To come soon....
