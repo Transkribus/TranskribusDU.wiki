@@ -312,7 +312,7 @@ mv gt.120x.all_part_2 gt120x_vld
 mv gt.120x.all_part_1 gt120x_tst
 
 # counting files in each part
-for i in `ls -d gt120x_???`; do echo $i;ss $i/col|wc -l; done
+for i in `ls -d gt120x_???`; do echo $i;ls $i/col|wc -l; done
 gt120x_trn/
 264
 gt120x_tst/
