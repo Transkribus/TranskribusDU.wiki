@@ -333,4 +333,4 @@ Everything else will be 'other'.
 One problem is that at the TextLine level, the label statistics is unbalanced: 
    Labels count: [  451   886 10268   365] (237 graphs)
    Labels      : ['tag_OTHER', 'tag_heading', 'tag_paragraph', 'tag_page-number']
-Not sure how negatively will it affect the models.
+Not sure how negatively will it affect the models. (Predicting always 'paragraph' would lead to 86% accuracy... :-)
