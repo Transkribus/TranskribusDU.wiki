@@ -7,17 +7,27 @@ We need to clone the github repo, for Transkribus pythonic API and toolset, as w
   git clone https://github.com/Transkribus/TranskribusPyClient.git
   git clone https://github.com/Transkribus/TranskribusDU.git DocumentUnderstanding-github
 
-Then install Python3 and follow the instructions from the DU repo to install the required Python libraries.
+== Python and the required modules ==
+
+Using Anaconda...
+<pre>
+# creating a separated virtual environment
+conda create -n tf2
+conda activate tf2
+
+# installing everything
+conda install future scikit-learn pytest lxml scipy rtree shapely matplotlib
+conda install pygeos --channel conda-forge
+conda install tensorflow
+
+</pre>
+Then install Python3 and follow these instructions from the DU repo to install the required Python libraries.
 
 Here, for example:
   > python --version
   Python 3.7.10
   > python -c 'import tensorflow as tf;print(tf.__version__)'
   2.0.0
-
-Missing SW! I had to install also:
- conda install shapely
- conda install pygeos --channel conda-forge
 
 = Collections =
 
@@ -134,10 +144,6 @@ In the HTRed pages, we have:
                 </TextEquiv>
             </TextLine>
   .....
-
-Missing SW! I had to install also:
- conda install shapely
- conda install pygeos --channel conda-forge
 
 Let's project. We have a problem: IDs of HTR and GT documents do not match... Luckily the file name per page is preserved.
 
