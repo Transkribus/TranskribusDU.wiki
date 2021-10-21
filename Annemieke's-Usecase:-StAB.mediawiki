@@ -284,11 +284,32 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
 We merge all annotated HTR files in on main folder, renaming page files to make them globally uniq.
 
 <pre>
-
+mkdir gt.120x.all
+mkdir gt.120x.all/col
+for i in `/bin/ls -d gt.12077?.*`
+do 
+ echo $i
+ cp $i/col/IMG_*.pxml gt.120x.all/col
+ rename IMG_ $i.IMG_ gt.120x.all/col/IMG_*.pxml
+done
 </pre>
+
+We now have 354 .pxml files in the folder gt.120x.all/col. They have names like: gt.120778.439940.IMG_20200724_101422.pxml
 
 Then we partition the set of pages in 3 parts, with 75 for the train, 15% for the validation, and 10% for test.
 <pre>
+python $SRC/tasks/DU_split_collection.py  gt.120x.all 75,15,10
+
+# rename the parts, for convenience. Note that Part_3 is the 75% (reverse order...)
+mv gt.120x.all_part_3 gt120x_trn
+mv gt.120x.all_part_2 gt120x_vld
+mv gt.120x.all_part_1 gt120x_tst
+
+# counting files in each part
+for i in `ls -d gt120x_???`; do ls $i/col|wc -l; done
+264
+36
+54
 </pre>
 
 Now we are ready for training!
