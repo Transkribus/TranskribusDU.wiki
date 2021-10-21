@@ -334,3 +334,75 @@ One problem is that at the TextLine level, the label statistics is unbalanced:
    Labels count: [  451   886 10268   365] (237 graphs)
    Labels      : ['tag_OTHER', 'tag_heading', 'tag_paragraph', 'tag_page-number']
 Not sure how negatively will it affect the models. (Predicting always 'paragraph' would lead to 86% accuracy... :-)
+
+The text is difficult to exploit, since some documents do not have any text.
+<pre>
+--- Thu Oct 21 12:34:30 2021--------------------------------- 
+TEST REPORT FOR: 405743
+
+  Line=True class, column=Prediction
+      tag_OTHER  [[   5    2   22    3]
+    tag_heading   [   2   67   29    1]
+  tag_paragraph   [   2   13 1581    4]
+tag_page-number   [   0    1    6   58]]
+
+(unweighted) Accuracy score = 95.27 %    trace=1711  sum=1796
+
+                 precision    recall  f1-score   support
+
+      tag_OTHER      0.556     0.156     0.244        32
+    tag_heading      0.807     0.677     0.736        99
+  tag_paragraph      0.965     0.988     0.977      1600
+tag_page-number      0.879     0.892     0.885        65
+
+    avg / total      0.946     0.953     0.947      1796
+</pre>
+
+Not using the text, we do better:
+<pre>
+--- Thu Oct 21 13:01:44 2021--------------------------------- 
+TEST REPORT FOR: 406061
+
+  Line=True class, column=Prediction
+      tag_OTHER  [[  12    0   18    2]
+    tag_heading   [   0   69   25    5]
+  tag_paragraph   [   6   13 1579    2]
+tag_page-number   [   3    1    0   61]]
+
+(unweighted) Accuracy score = 95.82 %    trace=1721  sum=1796
+
+                 precision    recall  f1-score   support
+
+      tag_OTHER      0.571     0.375     0.453        32
+    tag_heading      0.831     0.697     0.758        99
+  tag_paragraph      0.973     0.987     0.980      1600
+tag_page-number      0.871     0.938     0.904        65
+
+    avg / total      0.955     0.958     0.956      1796
+</pre>
+
+== Tagging of TextRegion ==
+Alternatively, we can tag the TextRegion. In this case, we can train, but in production we will have to tag the TextRegion automatically produced. This is a risk of lower performance.
+<pre>
+--- Thu Oct 21 13:13:27 2021--------------------------------- 
+TEST REPORT FOR: 406182
+
+  Line=True class, column=Prediction
+      TR_tag_OTHER  [[33  0  0  1]
+    TR_tag_heading   [ 0 29  0  0]
+  TR_tag_paragraph   [ 0  3 83  0]
+TR_tag_page-number   [ 0  0  0 70]]
+
+(unweighted) Accuracy score = 98.17 %    trace=215  sum=219
+
+                    precision    recall  f1-score   support
+
+      TR_tag_OTHER      1.000     0.971     0.985        34
+    TR_tag_heading      0.906     1.000     0.951        29
+  TR_tag_paragraph      1.000     0.965     0.982        86
+TR_tag_page-number      0.986     1.000     0.993        70
+
+       avg / total      0.983     0.982     0.982       219
+</pre>
+
+This is great! But let's see how good the segmentation is...
