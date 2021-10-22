@@ -439,25 +439,26 @@ tag_page-number      0.861     0.925     0.892        67
 === Without Text ===
 
 <pre>
---- Fri Oct 22 07:47:00 2021--------------------------------- 
-TEST REPORT FOR: 407223
+--- Fri Oct 22 07:44:10 2021--------------------------------- 
+TEST REPORT FOR: 407224
 
   Line=True class, column=Prediction
-      tag_OTHER  [[   4    0   25    3]
-    tag_heading   [   3   50   42    4]
-  tag_paragraph   [   4   16 1622    3]
-tag_page-number   [   1    1    3   62]]
+      tag_OTHER  [[  10    0   20    2]
+    tag_heading   [   0   66   29    4]
+  tag_paragraph   [   3   22 1618    2]
+tag_page-number   [   3    0    1   63]]
 
-(unweighted) Accuracy score = 94.30 %    trace=1738  sum=1843
+(unweighted) Accuracy score = 95.33 %    trace=1757  sum=1843
 
                  precision    recall  f1-score   support
 
-      tag_OTHER      0.333     0.125     0.182        32
-    tag_heading      0.746     0.505     0.602        99
-  tag_paragraph      0.959     0.986     0.972      1645
-tag_page-number      0.861     0.925     0.892        67
+      tag_OTHER      0.625     0.312     0.417        32
+    tag_heading      0.750     0.667     0.706        99
+  tag_paragraph      0.970     0.984     0.977      1645
+tag_page-number      0.887     0.940     0.913        67
 
-    avg / total      0.933     0.943     0.936      1843
+    avg / total      0.949     0.953     0.950      1843
+
 </pre>
 
 === Tagging TextRegions ===
