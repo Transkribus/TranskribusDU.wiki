@@ -484,6 +484,8 @@ TR_tag_page-number      0.986     1.000     0.993        70
        avg / total      0.979     0.977     0.978       219
 </pre>
 
+Results are slightly worse. (We have now 25 more pages) Are those extra pages different??
+
 == Segmentation of TextLine nodes into TextRegions ==
 
 To come soon....
