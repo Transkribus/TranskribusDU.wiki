@@ -408,6 +408,81 @@ TR_tag_page-number      0.986     1.000     0.993        70
 
 This is great! But let's see how good the segmentation is...
 
+
+== Training Again With All Documents ==
+Some documents were not properly HTRed. So again with all pages processed by HTR.
+
+=== With Text ===
+(unigrams)
+<pre>
+--- Fri Oct 22 07:47:00 2021--------------------------------- 
+TEST REPORT FOR: 407223
+
+  Line=True class, column=Prediction
+      tag_OTHER  [[   4    0   25    3]
+    tag_heading   [   3   50   42    4]
+  tag_paragraph   [   4   16 1622    3]
+tag_page-number   [   1    1    3   62]]
+
+(unweighted) Accuracy score = 94.30 %    trace=1738  sum=1843
+
+                 precision    recall  f1-score   support
+
+      tag_OTHER      0.333     0.125     0.182        32
+    tag_heading      0.746     0.505     0.602        99
+  tag_paragraph      0.959     0.986     0.972      1645
+tag_page-number      0.861     0.925     0.892        67
+
+    avg / total      0.933     0.943     0.936      1843
+</pre>
+
+=== Without Text ===
+
+<pre>
+--- Fri Oct 22 07:47:00 2021--------------------------------- 
+TEST REPORT FOR: 407223
+
+  Line=True class, column=Prediction
+      tag_OTHER  [[   4    0   25    3]
+    tag_heading   [   3   50   42    4]
+  tag_paragraph   [   4   16 1622    3]
+tag_page-number   [   1    1    3   62]]
+
+(unweighted) Accuracy score = 94.30 %    trace=1738  sum=1843
+
+                 precision    recall  f1-score   support
+
+      tag_OTHER      0.333     0.125     0.182        32
+    tag_heading      0.746     0.505     0.602        99
+  tag_paragraph      0.959     0.986     0.972      1645
+tag_page-number      0.861     0.925     0.892        67
+
+    avg / total      0.933     0.943     0.936      1843
+</pre>
+
+=== Tagging TextRegions ===
+(without text)
+<pre>
+TEST REPORT FOR: 407228
+
+  Line=True class, column=Prediction
+      TR_tag_OTHER  [[32  1  0  1]
+    TR_tag_heading   [ 0 29  0  0]
+  TR_tag_paragraph   [ 0  3 83  0]
+TR_tag_page-number   [ 0  0  0 70]]
+
+(unweighted) Accuracy score = 97.72 %    trace=214  sum=219
+
+                    precision    recall  f1-score   support
+
+      TR_tag_OTHER      1.000     0.941     0.970        34
+    TR_tag_heading      0.879     1.000     0.935        29
+  TR_tag_paragraph      1.000     0.965     0.982        86
+TR_tag_page-number      0.986     1.000     0.993        70
+
+       avg / total      0.979     0.977     0.978       219
+</pre>
+
 == Segmentation of TextLine nodes into TextRegions ==
 
 To come soon....
