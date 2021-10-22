@@ -381,7 +381,7 @@ tag_page-number      0.871     0.938     0.904        65
     avg / total      0.955     0.958     0.956      1796
 </pre>
 
-== Tagging of TextRegion ==
+=== Tagging of TextRegion ===
 Alternatively, we can tag the TextRegion. In this case, we can train, but in production we will have to tag the TextRegion that 
  are automatically produced by the segmentation model. This is a risk of lower performance.
 <pre>
