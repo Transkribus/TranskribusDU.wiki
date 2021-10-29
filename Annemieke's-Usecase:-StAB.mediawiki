@@ -450,6 +450,8 @@ How to read this metric?
 
 Here we continue to use the same test set: gt120x_tst
 
+Here we will use the iption --run of the tools to produce the output XML. This is particularly important for the segmentation task, because in --run mode, we destroy old TextRegion and create new, predicted, ones.
+
 == Tag then Segment ==
 
 First let's tag the TextLine of the XML data, and copy it in another folder, where we will segment it.
@@ -539,3 +541,22 @@ page-number      0.750     0.851     0.797        67
 
 avg / total      0.914     0.849     0.874      1843
 </pre>
+
+== Better to tag at TextLine level !! ==
+
+On this usecase, given that headings seems critical for the data exploitation, the TextLine tagging would allow to catch 69 headings out of 99, while 4 are predicted as page-number, and 26 as paragraphs.
+
+= Conclusion =
+
+We have shown:
+
+1. how to tag TextLine, or TextRegion
+
+2. how to segment them, i.e. forming TextRegion.
+
+3. how to pipe the two processing
+
+
+On this use case, it turns out that tagging TextLine and then forming new TextRegion works better.
+
+The alternative was to create TextRegion and tag those TextRegion.
