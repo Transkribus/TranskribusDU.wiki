@@ -6,6 +6,15 @@ We need to clone the github repo, for Transkribus pythonic API and toolset, as w
 
   git clone https://github.com/Transkribus/TranskribusPyClient.git
   git clone https://github.com/Transkribus/TranskribusDU.git DocumentUnderstanding-github
+ 
+We advise you to set an environment variable, which is used in the rest of this document:
+
+  export GIT=...../DocumentUnderstanding-github
+
+And the PYTHONPATH:
+
+  export PYTHONPATH=$GIT/TranskribusDU
+
 
 == Python and the required modules ==
 
@@ -341,12 +350,16 @@ The text is difficult to exploit, since some documents do not have any text.
 
 The command is:
 <pre>
-python /tmp-network/user/meunier/DocumentUnderstanding-github/usecases/StAB/DU_Tagger.py models 452398 --trn gt120x_trn --vld gt120x_vld --tst gt120x_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml
+python $GIT/usecases/StAB/DU_Tagger.py models 452398 --trn gt120x_trn --vld gt120x_vld --tst gt120x_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml
 </pre>
 What it means:
+
 - we create a model "452398" stored in sub-directory "models" using the dataset created in previous sections of this document.
+
 - the (arbitrary) graph we create is of "g1o" style.
+
 - we use the EdgeConvolutionNetwork (ECN) neural model, in the given configuration
+
 - the extension of the files to process is .pxml
 
 The result we got is:
@@ -380,10 +393,12 @@ Here we do not use the text.
 
 The command is:
 <pre>
-python $GIT/DocumentUnderstanding-github/usecases/StAB/DU_Tagger.py models 411597 --trn gt120x_trn --vld gt120x_vld --tst gt120x_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml --TextRegion --no_text
+python $GIT/usecases/StAB/DU_Tagger.py models 411597 --trn gt120x_trn --vld gt120x_vld --tst gt120x_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml --TextRegion --no_text
 </pre>
 What we changed:
+
 - the model name!
+
 - added the options --TextRegion --no_text
 
 The result we got is:
@@ -415,7 +430,7 @@ This is great! But let's see how good the segmentation is... (Because on "produc
 
 The command is:
 <pre>
-python $GIT/DocumentUnderstanding-github/usecases/StAB/DU_Seg.py models 452773 --trn gt120x_trn --vld gt120x_vld --tst gt120x_tst --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json
+python $GIT/usecases/StAB/DU_Seg.py models 452773 --trn gt120x_trn --vld gt120x_vld --tst gt120x_tst --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json
 </pre>
 
 The outcome is:
@@ -426,5 +441,101 @@ ALL_region  @simil 1.00   P 60.85  R 62.62  F1 61.72         ok=129  err=83  mis
 </pre>
 
 How to read this metric?
+
 - given a similarity threshold, e.g. 0.80, we consider a cluster to be valid if its IoU (intersection over union) exceeds 0.8 . Roughly speaking, the IoU indicates the proportion of cluster content that is valid. More precisely, the IoU is the ratio of its intersection with a GT cluster to the union with it.
+
 - given a similarity threshold, we determine which predicted clusters are valid, and we can compute the usual precision, recall, F1 score.
+
+= Testing the whole pipe =
+
+Here we continue to use the same test set: gt120x_tst
+
+== Tag then Segment ==
+
+First let's tag the TextLine of the XML data, and copy it in another folder, where we will segment it.
+<pre>
+python $GIT/usecases/StAB/DU_Tagger.py models 452398 --run gt120x_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml
+mkdir tag_out_pxml tag_out_pxml/col
+cp gt120x_tst/col/*_du.mpxml tag_out_pxml/col
+# rename it as it was an input file
+rename _du.mpxml .pxml tag_out_pxml/col/*
+</pre>
+
+Secondly, we segment it:
+<pre>
+python $GIT/usecases/StAB/DU_Seg.py models 452773 --run tag_out_pxml --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json
+</pre>
+
+Finally, let's measure the quality at TextLine level (which should be similar to what we got)
+<pre>
+python $GIT/TranskribusDU/tasks/eval_classif.py tag_out_pxml/col .mpxml //pc:TextLine ./@type_gt ./@type
+--- Fri Oct 29 13:44:06 2021--------------------------------- 
+TEST REPORT FOR: Classification
+
+  Line=True class, column=Prediction
+       None  [[  11    0    0    2   16]
+    heading   [   0   69    0    4   26]
+ marginalia   [   0    2    0    0    1]
+page-number   [   3    0    0   62    2]
+  paragraph   [  22   17    0    4 1602]]
+
+(unweighted) Accuracy score = 94.63 %    trace=1744  sum=1843
+
+             precision    recall  f1-score   support
+
+       None      0.306     0.379     0.338        29
+    heading      0.784     0.697     0.738        99
+ marginalia      0.000     0.000     0.000         3
+page-number      0.861     0.925     0.892        67
+  paragraph      0.973     0.974     0.973      1645
+
+avg / total      0.946     0.946     0.946      1843
+--------------------------------------------------------------
+</pre>
+
+We see the presence of "None" labels. This is due to some missing annotations.
+
+== Segment then Tag ==
+
+Ok, let's segment and put the result in a folder as if it was some input data:
+<pre>
+python $GIT/usecases/StAB/DU_Seg.py models 452773 --run gt120x_tst --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json
+mkdir seg_out_pxml seg_out_pxml/col
+cp gt120x_tst/col/*_du.mpxml seg_out_pxml/col
+rename _du.mpxml .pxml seg_out_pxml/col/*
+</pre>
+
+Now, tag **at TextRegion** level.
+
+NOTE: since the annotation is in TextRegion's attributes, and since we destroy those TextRegion to create new ones (not necessary matching the original ones :-( ), we copy those attributes on the inner TextLine, before TextRegion destruction.
+
+So the annotation is on TextLine, now.
+<pre>
+python $GIT/usecases/StAB/DU_Tagger.py models 411597 --run seg_out_pxml --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml --TextRegion --no_text
+</pre>
+
+Evaluation:
+<pre>
+python $GIT/TranskribusDU/tasks/eval_classif.py seg_out_pxml/col .mpxml //pc:TextLine/@type_gt //pc:TextLine/@type
+--- Fri Oct 29 09:36:16 2021--------------------------------- 
+TEST REPORT FOR: Classification
+
+  Line=True class, column=Prediction
+       None  [[  22    1    0    4    2]
+    heading   [   1   56    0    4   38]
+ marginalia   [   3    0    0    0    0]
+page-number   [   5    4    0   57    1]
+  paragraph   [  83  122    0   11 1429]]
+
+(unweighted) Accuracy score = 84.86 %    trace=1564  sum=1843
+
+             precision    recall  f1-score   support
+
+       None      0.193     0.759     0.308        29
+    heading      0.306     0.566     0.397        99
+ marginalia      0.000     0.000     0.000         3
+page-number      0.750     0.851     0.797        67
+  paragraph      0.972     0.869     0.917      1645
+
+avg / total      0.914     0.849     0.874      1843
+</pre>
