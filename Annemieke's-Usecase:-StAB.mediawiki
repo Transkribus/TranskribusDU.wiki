@@ -213,7 +213,7 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
 ! 111796 (GT)
 ! Number of annotated pages
 |- 
-| 449495 || 744848 || 42
+| 449495 || 744848 || 17
 |-
 | 449493 || 744837 || 24
 |-
@@ -223,7 +223,7 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
 |-
 | 449477 || 744833 || 26
 |-
-| 442595 || 744832 || 17
+| 442595 || 744832 || 43
 |}
 
 <pre>
