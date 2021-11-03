@@ -98,6 +98,11 @@ For the collection '''StAB_Mandatenbuch_LA''' it seems we have the following map
 
 
 == Select the GT pages ==
+
+
+ TRPYC=~/Documents/git/TranskribusPyClient/src/TranskribusCommands
+ CREDENTIALS="--login jean-luc.meunier@naverlabs.com --pwd XXX"
+
 LA tool was applied on 21/10/2021. GT pages are the last in progress pages before 20/10/2021
 Use do_transcript.py and store the selected  pages  in DOCID.trp
 
@@ -115,8 +120,6 @@ Use do_transcript.py and store the selected  pages  in DOCID.trp
 == Download ==
 We first download the annotated and corresponding HTR collections.
 
- TRPYC=~/Documents/git/TranskribusPyClient/src/TranskribusCommands
- CREDENTIALS="--login jean-luc.meunier@naverlabs.com --pwd XXX"
 
  # download the annotated collection into an automatically created folder, without the images (which we do not use)
  # StAB_Policeybuch_LA
