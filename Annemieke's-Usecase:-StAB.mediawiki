@@ -120,6 +120,10 @@ Use do_transcript.py and get the GT pages as covered pages.
   stat: listed status(es) : 1 : IN_PROGRESS
 
 
+ #Mandatenbuch 
+ for i in 744860 744859 744858 744857 744856 744855 744850 742265 742263 630254 629338 
+ do python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/do_transcript.py 111801  $i   $CREDENTIALS --before 2021-10-20 --last_fil --status IN_PROGRESS --trp $i.trp
+ done
 == Download ==
 We first download the annotated and corresponding HTR collections.
 
