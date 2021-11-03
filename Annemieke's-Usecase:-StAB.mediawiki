@@ -223,7 +223,7 @@ For the collection '''StAB_Policeybuch_LA''' we got those HTR files with project
 |-
 | 449477 || 744833 || 26
 |-
-| 442595 || 744832 || 43
+| 442595 || 744832 || 42
 |}
 
 <pre>
