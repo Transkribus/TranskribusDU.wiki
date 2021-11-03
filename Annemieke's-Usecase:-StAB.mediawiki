@@ -98,11 +98,11 @@ For the collection '''StAB_Mandatenbuch_LA''' it seems we have the following map
 
 
 == Select the GT pages ==
-LA tools was applied on 21/10/2021. GT pages are the last in progress pages before 20/10/2021
+LA tool was applied on 21/10/2021. GT pages are the last in progress pages before 20/10/2021
 Use do_transcript.py and get the GT pages as covered pages.
 
  for i in 744848 744837  744836 744835 744833 744832 ; 
- do python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/do_transcript.py 111796  $i   $CREDENTIALS --before 2021-10-20 --last_fil --status IN_PROGRESS
+ do python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/do_transcript.py 111796  $i   $CREDENTIALS --before 2021-10-20 --last_fil --status IN_PROGRESS --trp $i.trp
  done
 
    ...
