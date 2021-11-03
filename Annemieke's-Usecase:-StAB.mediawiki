@@ -128,7 +128,9 @@ We first download the annotated and corresponding HTR collections.
 
  # download the annotated collection into an automatically created folder, without the images (which we do not use)
  # StAB_Policeybuch_LA
- python $TRPYC/Transkribus_downloader.py $CREDENTIALS --noImage 111796
+ for i in 744848 744837  744836 744835 744833 744832 
+ do  python $TRPYC/Transkribus_downloader.py --noImage 111796 --trp $i.trp $CREDENTIALS --force
+ done
 
  > ls trnskrbs_111796/col
  744832          744832_max.ts   744833.mpxml    744835          744835_max.ts   744836.mpxml    744837          744837_max.ts   744848.mpxml    trp.json
