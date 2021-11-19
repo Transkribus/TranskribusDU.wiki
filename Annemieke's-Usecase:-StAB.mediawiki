@@ -567,6 +567,15 @@ avg / total      0.914     0.849     0.874      1843
 
 On this usecase, given that headings seems critical for the data exploitation, the TextLine tagging would allow to catch 69 headings out of 99, while 4 are predicted as page-number, and 26 as paragraphs.
 
+= Production =
+
+How to apply the pipeline on your full collection
+== Download the collection ==
+
+== Process the collection == 
+
+== Upload the collection ==
+
 = Conclusion =
 
 We have shown:
