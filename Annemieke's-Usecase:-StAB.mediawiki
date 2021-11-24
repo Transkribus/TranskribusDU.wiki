@@ -10,7 +10,7 @@ We need to clone the github repo, for Transkribus pythonic API and toolset, as w
 
   git clone https://github.com/Transkribus/TranskribusPyClient.git
   git clone https://github.com/Transkribus/TranskribusDU.git DocumentUnderstanding-github
- 
+
 We advise you to set an environment variable, which is used in the rest of this document:
 
   export GIT=...../DocumentUnderstanding-github
