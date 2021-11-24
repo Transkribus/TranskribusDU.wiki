@@ -2,6 +2,10 @@ We discuss here the StAb usecase of Annemieke, using NAVER LABS Europe tools.
 
 = SW Installation =
 
+== Git ==
+
+This work was done with commit '''5ab2cfa''', Oct 29th 2021. But it should work fine with more recent version of the code.
+
 We need to clone the github repo, for Transkribus pythonic API and toolset, as well as the Document Understanding code.
 
   git clone https://github.com/Transkribus/TranskribusPyClient.git
