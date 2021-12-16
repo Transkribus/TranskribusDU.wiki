@@ -621,7 +621,7 @@ ALL_region  @simil 1.00   P 61.11  R 17.46  F1 27.16         ok=11  err=7  miss=
 #NOTE 2 : due to disk crash, we lost the model 452773 (mentioned above) and used 708931 instead.
 </pre>
 
-Now we train a few models, keeping only the best one (selected by looking at the train loss and/or the performance on mini test set)
+Now we train a few models, keeping only the best one (selected by looking at the train loss (on the validation set) and/or the performance on mini test set)
 <pre>
 python $GIT/usecases/StAB/DU_Tagger.py models prod_tag_model --trn gt120x_trn --trn gt120x_vld --vld gt120x_prod_tst_vld --tst gt120x_prod_tst_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml --TextRegion --no_text
 
