@@ -628,7 +628,7 @@ ALL_region  @simil 1.00   P 61.11  R 17.46  F1 27.16         ok=11  err=7  miss=
 
 Now we train a few models, keeping only the best one (selected by looking at the train loss (on the validation set) and/or the performance on mini test set)
 <pre>
-python $GIT/usecases/StAB/DU_Tagger.py models prod_tag_model --trn gt120x_trn --trn gt120x_prod_tst_trn --vld gt120x_vld --tst gt120x_prod_tst_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml --TextRegion --no_text
+python $GIT/usecases/StAB/DU_Tagger.py models prod_tag_model --trn gt120x_trn --trn gt120x_prod_tst_trn --vld gt120x_vld --tst gt120x_prod_tst_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml --no_text
 
 python $GIT/usecases/StAB/DU_Seg.py models prod_seg_model --trn gt120x_trn --trn gt120x_prod_tst_trn --vld gt120x_vld --tst gt120x_prod_tst_tst --run gt120x_prod_tst_tst --eval_region --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json
 </pre>
@@ -652,9 +652,9 @@ log/1274574:(unweighted) Accuracy score = 81.04 %    trace=218  sum=269
 log/1274574:ALL_region  @simil 0.66   P 62.07  R 28.57  F1 39.13         ok=18  err=11  miss=45
 log/1274574:ALL_region  @simil 0.80   P 58.62  R 26.98  F1 36.96         ok=17  err=12  miss=46
 log/1274574:ALL_region  @simil 1.00   P 55.17  R 25.40  F1 34.78         ok=16  err=13  miss=47
+</pre>
 
 We will use model 452398 for tagging and 1274574 for segmenting.
-</pre>
 
 = Production =
 
