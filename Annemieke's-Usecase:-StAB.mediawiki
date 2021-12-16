@@ -455,7 +455,8 @@ This is great! But let's see how good the segmentation is... (Because on "produc
 
 The command is:
 <pre>
-python $GIT/usecases/StAB/DU_Seg.py models 452773 --trn gt120x_trn --vld gt120x_vld --tst gt120x_tst --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json
+# NOTE: to evaluate the clustering, we need to produce some output, using --run instead of --tst, and with the option --eval_region
+python $GIT/usecases/StAB/DU_Seg.py models 452773 --trn gt120x_trn --vld gt120x_vld --run gt120x_tst --eval_region --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json
 </pre>
 
 The outcome is:
@@ -570,6 +571,51 @@ avg / total      0.914     0.849     0.874      1843
 == Better to tag at TextLine level !! ==
 
 On this usecase, given that headings seems critical for the data exploitation, the TextLine tagging would allow to catch 69 headings out of 99, while 4 are predicted as page-number, and 26 as paragraphs.
+
+== Train production models ==
+We will use almost all available data to train. For instance, we will train using both the train set and the validation set, using a large part of the test set as validation set. We will keep only a few test files to make sure we do not create something crap, by (big) mistake.
+<pre>
+cp -r gt120x_tst gt120x_prod_tst_trn
+mkdir -p  gt120x_prod_tst_tst/col
+pushd gt120x_prod_tst_trn/col
+rm *.mpxml # old output files, if any
+#move a few files to the test folder, for sanity check
+mv gt.120777.442595.IMG_1092.pxml gt.120777.444284.IMG_9205.pxml ../../gt120x_prod_tst_tst/col
+mv gt.120778.439940.IMG_20200724_101311.pxml  gt.120778.443189.IMG_4149.pxml ../../gt120x_prod_tst_tst/col
+popd
+# count
+ls gt120x_prod_tst_trn/col|wc -l 
+ls gt120x_prod_tst_tst/col|wc -l
+
+# run the current model on this new test collection to see its performance
+python $GIT/usecases/StAB/DU_Tagger.py models 452398 --tst gt120x_prod_tst_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml
+--- Thu Dec 16 10:03:47 2021--------------------------------- 
+TEST REPORT FOR: 452398
+
+  Line=True class, column=Prediction
+      tag_OTHER  [[ 46   0   0   0]
+    tag_heading   [  0  11   3   1]
+  tag_paragraph   [  1   1 115   0]
+tag_page-number   [  0   0   1   4]]
+
+(unweighted) Accuracy score = 96.17 %    trace=176  sum=183
+
+                 precision    recall  f1-score   support
+
+      tag_OTHER      0.979     1.000     0.989        46
+    tag_heading      0.917     0.733     0.815        15
+  tag_paragraph      0.966     0.983     0.975       117
+tag_page-number      0.800     0.800     0.800         5
+
+    avg / total      0.961     0.962     0.960       183
+
+python $GIT/usecases/StAB/DU_Seg.py models 708931 --run gt120x_prod_tst_tst --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json --eval_region
+ALL_region  @simil 0.66   P 72.22  R 20.63  F1 32.10         ok=13  err=5  miss=50
+ALL_region  @simil 0.80   P 66.67  R 19.05  F1 29.63         ok=12  err=6  miss=51
+ALL_region  @simil 1.00   P 61.11  R 17.46  F1 27.16         ok=11  err=7  miss=52
+#NOTE 1 : we were not lucky in our file selection, because 2 out of 4 files are totally failed...
+#NOTE 2 : due to disk crash, we lost the model 452773 (mentioned above) and used 708931 instead.
+</pre>
 
 = Production =
 
