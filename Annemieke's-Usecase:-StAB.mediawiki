@@ -579,16 +579,16 @@ For instance, we will train using both the train set and the validation set, usi
 
 Creating a minimal test set:
 <pre>
-cp -r gt120x_tst gt120x_prod_tst_vld
+cp -r gt120x_tst gt120x_prod_tst_trn
 mkdir -p  gt120x_prod_tst_tst/col
-pushd gt120x_prod_tst_vld/col
+pushd gt120x_prod_tst_trn/col
 rm *.mpxml # old output files, if any
 #move a few files to the test folder, for sanity check
 mv gt.120777.442595.IMG_1092.pxml gt.120777.444284.IMG_9205.pxml ../../gt120x_prod_tst_tst/col
 mv gt.120778.439940.IMG_20200724_101311.pxml  gt.120778.443189.IMG_4149.pxml ../../gt120x_prod_tst_tst/col
 popd
 # count
-ls gt120x_prod_tst_vld/col|wc -l 
+ls gt120x_prod_tst_trn/col|wc -l 
 ls gt120x_prod_tst_tst/col|wc -l
 
 # run the current model on this new test collection to see its performance
@@ -621,13 +621,16 @@ ALL_region  @simil 0.80   P 66.67  R 19.05  F1 29.63         ok=12  err=6  miss=
 ALL_region  @simil 1.00   P 61.11  R 17.46  F1 27.16         ok=11  err=7  miss=52
 #NOTE 1 : we were not lucky in our file selection, because 2 out of 4 files are totally failed...
 #NOTE 2 : due to disk crash, we lost the model 452773 (mentioned above) and used 708931 instead.
+#NOTE3 this model did on training: (unweighted) BEST PERFORMANCE (acc= 95.91 %) on valid set at Epoch 240
+
+
 </pre>
 
 Now we train a few models, keeping only the best one (selected by looking at the train loss (on the validation set) and/or the performance on mini test set)
 <pre>
-python $GIT/usecases/StAB/DU_Tagger.py models prod_tag_model --trn gt120x_trn --trn gt120x_vld --vld gt120x_prod_tst_vld --tst gt120x_prod_tst_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml --TextRegion --no_text
+python $GIT/usecases/StAB/DU_Tagger.py models prod_tag_model --trn gt120x_trn --trn gt120x_prod_tst_trn --vld gt120x_vld --tst gt120x_prod_tst_tst --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --ext=.pxml --TextRegion --no_text
 
-python $GIT/usecases/StAB/DU_Seg.py models prod_seg_model --trn gt120x_trn --trn gt120x_vld --vld gt120x_prod_tst_vld --tst gt120x_prod_tst_tst --run gt120x_prod_tst_tst --eval_region --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json
+python $GIT/usecases/StAB/DU_Seg.py models prod_seg_model --trn gt120x_trn --trn gt120x_prod_tst_trn --vld gt120x_vld --tst gt120x_prod_tst_tst --run gt120x_prod_tst_tst --eval_region --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json
 </pre>
 
 A trick to select the model, assuming you stored the log on the trainings in some folder:
@@ -639,34 +642,17 @@ egrep -e '(BEST PERFORMANCE|Accuracy score|tag_heading)' tag_log_files/*
 egrep -e '(BEST PERFORMANCE|Accuracy score|ALL_region)' seg_log_files/*
 </pre>
 
-We will use model 1274260 for tagging and 1274276 for segmenting.
-<pre>
---- Thu Dec 16 11:07:45 2021--------------------------------- 
-TEST REPORT FOR: 1274260
+Strangely, no way to beat the best tagging model so far: 452398 . It is best on OTHER and on par on the other tags. Let's keep it.
 
-  Line=True class, column=Prediction
-      tag_OTHER  [[  1   0  42   3]
-    tag_heading   [  0  11   4   0]
-  tag_paragraph   [  1   0 116   0]
-tag_page-number   [  0   0   0   5]]
+For the segmentation we got a slightly better model: 1274574
+BEST PERFORMANCE (acc= 96.24 %) on valid set at Epoch 170
 
-(unweighted) Accuracy score = 72.68 %    trace=133  sum=183
+log/1274574:(unweighted) Accuracy score = 81.04 %    trace=218  sum=269
+log/1274574:ALL_region  @simil 0.66   P 62.07  R 28.57  F1 39.13         ok=18  err=11  miss=45
+log/1274574:ALL_region  @simil 0.80   P 58.62  R 26.98  F1 36.96         ok=17  err=12  miss=46
+log/1274574:ALL_region  @simil 1.00   P 55.17  R 25.40  F1 34.78         ok=16  err=13  miss=47
 
-                 precision    recall  f1-score   support
-
-      tag_OTHER      0.500     0.022     0.042        46
-    tag_heading      1.000     0.733     0.846        15
-  tag_paragraph      0.716     0.991     0.832       117
-tag_page-number      0.625     1.000     0.769         5
-
-    avg / total      0.683     0.727     0.632       183
-
-# SEGMENTATION MODEL
-(unweighted) Accuracy score = 81.78 %    trace=220  sum=269
-...
-ALL_region  @simil 0.66   P 72.73  R 25.40  F1 37.65         ok=16  err=6  miss=47
-ALL_region  @simil 0.80   P 68.18  R 23.81  F1 35.29         ok=15  err=7  miss=48
-ALL_region  @simil 1.00   P 59.09  R 20.63  F1 30.59         ok=13  err=9  miss=50
+We will use model 452398 for tagging and 1274574 for segmenting.
 </pre>
 
 = Production =
