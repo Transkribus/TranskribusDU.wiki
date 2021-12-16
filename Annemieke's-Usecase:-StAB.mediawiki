@@ -614,8 +614,8 @@ tag_page-number      0.800     0.800     0.800         5
     avg / total      0.961     0.962     0.960       183
 
 python $GIT/usecases/StAB/DU_Seg.py models 708931 --run gt120x_prod_tst_tst --g1o --ecn --ext=.pxml --ecn_config=ecn_8Lay4Conv128.json --eval_region
-(unweighted) Accuracy score = 94.48 %    trace=2430  sum=2572
-
+(unweighted) Accuracy score = 81.04 %    trace=218  sum=269
+...
 ALL_region  @simil 0.66   P 72.22  R 20.63  F1 32.10         ok=13  err=5  miss=50
 ALL_region  @simil 0.80   P 66.67  R 19.05  F1 29.63         ok=12  err=6  miss=51
 ALL_region  @simil 1.00   P 61.11  R 17.46  F1 27.16         ok=11  err=7  miss=52
@@ -663,7 +663,7 @@ tag_page-number      0.625     1.000     0.769         5
 
 # SEGMENTATION MODEL
 (unweighted) Accuracy score = 81.78 %    trace=220  sum=269
-
+...
 ALL_region  @simil 0.66   P 72.73  R 25.40  F1 37.65         ok=16  err=6  miss=47
 ALL_region  @simil 0.80   P 68.18  R 23.81  F1 35.29         ok=15  err=7  miss=48
 ALL_region  @simil 1.00   P 59.09  R 20.63  F1 30.59         ok=13  err=9  miss=50
