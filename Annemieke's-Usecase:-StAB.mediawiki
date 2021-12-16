@@ -645,6 +645,7 @@ egrep -e '(BEST PERFORMANCE|Accuracy score|ALL_region)' seg_log_files/*
 Strangely, no way to beat the best tagging model so far: 452398 . It is best on OTHER and on par on the other tags. Let's keep it.
 
 For the segmentation we got a slightly better model: 1274574
+<pre>
 BEST PERFORMANCE (acc= 96.24 %) on valid set at Epoch 170
 
 log/1274574:(unweighted) Accuracy score = 81.04 %    trace=218  sum=269
