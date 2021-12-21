@@ -668,8 +668,9 @@ How to apply the pipeline on your full collection
  python $GIT/usecases/StAB/DU_Tagger.py models 452398 --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --run PROD/trnskrbs_129686 --run PROD/trnskrbs_129687
 
  mkdir -p {trnskrbs_129686,trnskrbs_129687}_out/col
- cp  trnskrbs_129686/col/trp.json  trnskrbs_129687_out/col/
- cp  trnskrbs_129687/col/trp.json  trnskrbs_129687_out/col/
+ # for upload: need to copy <COL>/col/<DOCID>/.*$.trp.json
+ # otherwise Warning: cannot set Parent-ID because file not found: /trnskrbs_129686_out/col/865313/trp.json
+
 
  cp  trnskrbs_129687/col/*_du.mpxml  trnskrbs_129687_out/col/
  cp  trnskrbs_129686/col/*_du.mpxml  trnskrbs_129686_out/col/
