@@ -659,31 +659,32 @@ We will use model 452398 for tagging and 1274574 for segmenting.
 = Production =
 
 How to apply the pipeline on your full collection
-== Download the collections ==
-python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/Transkribus_downloader.py 129687 --noimage $CREDENTIALS
+== Download the collections == 
+ python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/Transkribus_downloader.py 129687 --noimage $CREDENTIALS
 
-python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/Transkribus_downloader.py 129686 --noimage $CREDENTIALS
+ python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/Transkribus_downloader.py 129686 --noimage $CREDENTIALS
 
 == Process the collections == 
-python $GIT/usecases/StAB/DU_Tagger.py models 452398 --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --run PROD/trnskrbs_129686 --run PROD/trnskrbs_129687
-mkdir -p {trnskrbs_129686,trnskrbs_129687}_out/col
-cp  trnskrbs_129686/col/trp.json  trnskrbs_129687_out/col/
-cp  trnskrbs_129687/col/trp.json  trnskrbs_129687_out/col/
+ python $GIT/usecases/StAB/DU_Tagger.py models 452398 --g1o --ecn --ecn_config=ecn_8Lay4Conv128.json --run PROD/trnskrbs_129686 --run PROD/trnskrbs_129687
 
-cp  trnskrbs_129687/col/*_du.mpxml  trnskrbs_129687_out/col/
-cp  trnskrbs_129686/col/*_du.mpxml  trnskrbs_129686_out/col/
+ mkdir -p {trnskrbs_129686,trnskrbs_129687}_out/col
+ cp  trnskrbs_129686/col/trp.json  trnskrbs_129687_out/col/
+ cp  trnskrbs_129687/col/trp.json  trnskrbs_129687_out/col/
 
-rename _du.mpxml .mpxml trnskrbs_129686_out/col/*.mpxml
-rename _du.mpxml .mpxml trnskrbs_129687_out/col/*.mpxml
+ cp  trnskrbs_129687/col/*_du.mpxml  trnskrbs_129687_out/col/
+ cp  trnskrbs_129686/col/*_du.mpxml  trnskrbs_129686_out/col/
 
-python $GIT/usecases/StAB/DU_Seg.py models 708931 --g1o --ecn --run PROD/trnskrbs_129686_out --run PROD/trnskrbs_129687_out
+ rename _du.mpxml .mpxml trnskrbs_129686_out/col/*.mpxml
+ rename _du.mpxml .mpxml trnskrbs_129687_out/col/*.mpxml
+
+ python $GIT/usecases/StAB/DU_Seg.py models 708931 --g1o --ecn --run PROD/trnskrbs_129686_out --run PROD/trnskrbs_129687_out
 
 
 == Upload the collections ==
-cd PROD 
-python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/TranskribusDU_transcriptUploader.py trnskrbs_129686_out/ 129686 $CREDENTIALS
+ cd PROD 
+ python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/TranskribusDU_transcriptUploader.py trnskrbs_129686_out/ 129686 $CREDENTIALS
 
-python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/TranskribusDU_transcriptUploader.py trnskrbs_129687_out/ 129687 $CREDENTIALS
+ python /tmp-network/user/hdejean/git/TranskribusPyClient/src/TranskribusCommands/TranskribusDU_transcriptUploader.py trnskrbs_129687_out/ 129687 $CREDENTIALS
 
 = Conclusion =
 
