@@ -656,6 +656,9 @@ log/1274574:ALL_region  @simil 1.00   P 55.17  R 25.40  F1 34.78         ok=16  
 
 We will use model 452398 for tagging and 1274574 for segmenting.
 
+NEWS: segmentation is done after tagging. Hence the segmentation step can use the labels of  the textlines. Textual features are no longer needed.
+Final models: for tagging 720137 for segmentation 1281545
+
 = Production =
 
 How to apply the pipeline on your full collection
